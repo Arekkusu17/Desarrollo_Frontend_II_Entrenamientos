@@ -1,3 +1,10 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@custom-variant tablet (@media (530px < width <= 790px));
+@custom-variant desktop (@media (width > 790px));
+
 :root {
     font-family: "Avenir Next", Avenir, system-ui, sans-serif;
     color: #1b2722;
@@ -47,8 +54,9 @@ nav a:hover, nav a.active { background: #e8eee4; }
 .button-outline { background: transparent; border-color: var(--line); color: var(--ink); }
 .button-outline:hover { background: #e9eee6; }
 
-.catalog { padding-block: 48px 64px; scroll-margin-top: 20px; }
+.catalog { padding-block: 48px 64px; }
 .catalog-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 16px; }
+#catalog-heading { scroll-margin-top: 20px; }
 .catalog h2, .standalone h1 { margin-bottom: 0; font-size: clamp(2.1rem, 5vw, 3.35rem); }
 .search { display: grid; gap: 5px; color: var(--muted); font-size: .82rem; font-weight: 700; }
 .search input { min-height: 40px; width: min(243px, 100%); padding: 6px 12px; border: 1px solid #cad5ca; border-radius: 9px; background: #fbfcf8; color: var(--ink); font-size: .9rem; }
@@ -58,8 +66,8 @@ nav a:hover, nav a.active { background: #e8eee4; }
 .categories button:hover { background: #e7eee2; }
 .categories button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
 .result-count { font-size: .83rem; color: var(--muted); white-space: nowrap; }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.card { display: flex; flex-direction: column; min-height: 214px; padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: #fcfdf8; }
+.cards { list-style: none; margin: 0; padding: 0; }
+.card { height: 100%; display: flex; flex-direction: column; min-height: 214px; padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: #fcfdf8; }
 .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: .83rem; font-weight: 700; color: var(--muted); margin-bottom: 14px; }
 .category { display: inline-flex; gap: 6px; align-items: center; padding: 5px 9px; border-radius: 7px; background: #e5ebe7; color: #2f513f; font-size: .78rem; font-weight: 750; }
 .category[data-category="Fuerza"] { background: #e8f2d4; color: #37501d; }
@@ -97,7 +105,6 @@ progress { width: 100%; accent-color: var(--green); margin-bottom: 20px; }
 .footer-inner { display: flex; justify-content: space-between; padding-block: 20px; }
 
 @media (max-width: 790px) {
-    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero { min-height: 370px; }
 }
 
@@ -112,6 +119,5 @@ progress { width: 100%; accent-color: var(--green); margin-bottom: 20px; }
     .hero p { max-width: 25ch; }
     .catalog { padding-top: 33px; }
     .catalog-heading { align-items: start; flex-direction: column; gap: 12px; }
-    .cards { grid-template-columns: 1fr; }
     .card { min-height: 184px; }
 }

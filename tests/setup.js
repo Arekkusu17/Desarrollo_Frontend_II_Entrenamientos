@@ -10,3 +10,8 @@ afterEach(() => {
     window.localStorage.clear();
 });
 afterAll(() => server.close());
+
+Object.defineProperty(window.HTMLElement.prototype, 'scrollIntoView', {
+    configurable: true,
+    value() {},
+});

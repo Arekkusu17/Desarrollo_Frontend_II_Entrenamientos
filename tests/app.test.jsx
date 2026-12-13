@@ -3,12 +3,12 @@ import userEvent from '@testing-library/user-event';
 import { jest } from '@jest/globals';
 import { graphql, http, HttpResponse } from 'msw';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { routes } from '../src/App.jsx';
+import { createRoutes } from '../src/App.jsx';
 import { server } from './setup.js';
 
 function renderApp(path = '/') {
     const user = userEvent.setup();
-    render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
+    render(<RouterProvider router={createMemoryRouter(createRoutes(), { initialEntries: [path] })} />);
     return user;
 }
 
@@ -136,4 +136,49 @@ test('avisa si el navegador rechaza el guardado y conserva el plan previo', asyn
     } finally {
         storageWrite.mockRestore();
     }
+});
+
+test('enfoca el título del catálogo al acceder desde la navegación', async () => {
+    const user = renderApp('/plan');
+
+    await user.click(await screen.findByRole('link', { name: 'Entrenamientos' }));
+    expect(await screen.findByRole('heading', { name: 'Entrenamientos' })).toHaveFocus();
+});
+
+test('distingue un catálogo sin rutinas de una búsqueda sin coincidencias', async () => {
+    server.use(http.get('*/api/workouts', () => HttpResponse.json([])));
+    renderApp();
+
+    expect(await screen.findByText('Aún no hay entrenamientos en el catálogo.')).toBeVisible();
+    expect(screen.queryByText('No hay entrenamientos que coincidan con estos filtros.')).not.toBeInTheDocument();
+});
+
+test('reintenta el detalle GraphQL tras un error temporal', async () => {
+    server.use(graphql.link('*/graphql').query('GetWorkout', () => HttpResponse.json({
+        errors: [{ message: 'Fallo temporal' }],
+    }), { once: true }));
+    const user = renderApp('/entrenamientos/fuerza-total');
+
+    await user.click(await screen.findByRole('button', { name: 'Reintentar' }));
+    expect(await screen.findByText('Sentadilla goblet')).toBeVisible();
+});
+
+test('conserva la ficha si el entrenamiento todavía no tiene ejercicios', async () => {
+    server.use(graphql.link('*/graphql').query('GetWorkout', () => HttpResponse.json({
+        data: {
+            workout: {
+                id: 'fuerza-total',
+                title: 'Fuerza total',
+                duration: 40,
+                category: 'Fuerza',
+                description: 'Rutina en preparación',
+                calories: 240,
+                exercises: [],
+            },
+        },
+    })));
+    renderApp('/entrenamientos/fuerza-total');
+
+    expect(await screen.findByRole('heading', { name: 'Fuerza total' })).toBeVisible();
+    expect(screen.getByText('Aún no hay ejercicios para este entrenamiento.')).toBeVisible();
 });

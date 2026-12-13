@@ -1,7 +1,9 @@
 describe('Plan de entrenamientos', () => {
     it('filtra el catálogo REST por categoría y nombre', () => {
         cy.visit('/');
-        cy.contains('a', 'Explorar rutinas').click();
+        cy.get('nav[aria-label="Navegación principal"]').contains('a', 'Entrenamientos').click();
+        cy.location('hash').should('eq', '#catalog-heading');
+        cy.focused().should('have.text', 'Entrenamientos');
         cy.get('article').should('have.length', 6);
         cy.contains('button', 'Cardio').click();
         cy.get('article').should('have.length', 2);
@@ -19,6 +21,10 @@ describe('Plan de entrenamientos', () => {
         cy.contains('240 kcal').should('be.visible');
         cy.contains('a', 'Volver al catálogo').click();
         cy.contains('h2', 'Entrenamientos').should('be.visible');
+        cy.get('a[aria-label="Ver detalle de Cardio por intervalos"]').click();
+        cy.contains('h1', 'Cardio por intervalos').should('be.visible');
+        cy.contains('Escaladores').should('be.visible');
+        cy.contains('Sentadilla goblet').should('not.exist');
     });
 
     it('registra una rutina y conserva el progreso al recargar', () => {

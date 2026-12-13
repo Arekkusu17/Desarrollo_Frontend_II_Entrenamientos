@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-    Link, NavLink, Outlet, useNavigation, useRevalidator,
+    Link, NavLink, Outlet, useLocation, useNavigation, useRevalidator,
 } from 'react-router';
-import { loadWorkout, loadWorkouts } from './api/workouts.js';
+import { loadWorkouts } from './api/workouts.js';
 import { Catalog } from './pages/Catalog.jsx';
 import { Workout } from './pages/Workout.jsx';
 import { Plan } from './pages/Plan.jsx';
@@ -13,6 +13,15 @@ function Layout() {
     const [plan, setPlan] = useState(readPlan);
     const [storageError, setStorageError] = useState(false);
     const navigation = useNavigation();
+    const { hash, key } = useLocation();
+
+    useEffect(() => {
+        if (hash === '#catalog-heading' || hash === '#main') {
+            const target = document.getElementById(hash.slice(1));
+            target?.focus({ preventScroll: true });
+            target?.scrollIntoView();
+        }
+    }, [hash, key]);
 
     function updatePlan(nextPlan) {
         try {
@@ -40,7 +49,7 @@ function Layout() {
 
     return (
         <>
-            <a className="skip" href="#main">Saltar al contenido</a>
+            <Link className="skip" to="#main" replace>Saltar al contenido</Link>
             <header className="site-header">
                 <div className="shell header-inner">
                     <Link className="brand" to="/" aria-label="Fitness, inicio">
@@ -48,12 +57,12 @@ function Layout() {
                         Fitness<span className="brand-dot" aria-hidden="true">.</span>
                     </Link>
                     <nav aria-label="Navegación principal">
-                        <NavLink to="/" end>Entrenamientos</NavLink>
+                        <NavLink to="/#catalog-heading" end>Entrenamientos</NavLink>
                         <NavLink to="/plan">Mi plan <span className="nav-count">{plan.length}</span></NavLink>
                     </nav>
                 </div>
             </header>
-            <main id="main" className="shell">
+            <main id="main" className="shell" tabIndex={-1}>
                 {storageError && <p className="notice" role="alert">No se pudo guardar el cambio en este navegador.</p>}
                 {navigation.state === 'loading' && <p role="status" className="loading">Cargando…</p>}
                 <Outlet context={{ plan, addWorkout, toggleWorkout, removeWorkout }} />
@@ -83,13 +92,26 @@ function RequestError() {
     );
 }
 
-export const routes = [{
-    Component: Layout,
-    HydrateFallback: Loading,
-    children: [
-        { index: true, Component: Catalog, loader: loadWorkouts, ErrorBoundary: RequestError },
-        { path: 'entrenamientos/:id', Component: Workout, loader: loadWorkout, ErrorBoundary: RequestError },
-        { path: 'plan', Component: Plan },
-        { path: '*', Component: NotFound },
-    ],
-}];
+export function createRoutes() {
+    let workoutClient;
+
+    return [{
+        Component: Layout,
+        HydrateFallback: Loading,
+        children: [
+            { index: true, Component: Catalog, loader: loadWorkouts, ErrorBoundary: RequestError },
+            {
+                path: 'entrenamientos/:id',
+                Component: Workout,
+                loader: async args => {
+                    const { createWorkoutClient, loadWorkout } = await import('./api/workoutClient.js');
+                    workoutClient ??= createWorkoutClient();
+                    return loadWorkout(workoutClient, args);
+                },
+                ErrorBoundary: RequestError,
+            },
+            { path: 'plan', Component: Plan },
+            { path: '*', Component: NotFound },
+        ],
+    }];
+}

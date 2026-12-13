@@ -30,11 +30,15 @@ export function Workout() {
             </div>
             <section className="exercise-section" aria-labelledby="exercise-heading">
                 <h2 id="exercise-heading">Ejercicios</h2>
-                <ol className="exercise-list">
-                    {workout.exercises.map(exercise => (
-                        <li key={exercise.name}><strong>{exercise.name}</strong><span>{exercise.repetitions}</span></li>
-                    ))}
-                </ol>
+                {workout.exercises.length === 0 ? (
+                    <p className="empty">Aún no hay ejercicios para este entrenamiento.</p>
+                ) : (
+                    <ol className="exercise-list">
+                        {workout.exercises.map(exercise => (
+                            <li key={exercise.name}><strong>{exercise.name}</strong><span>{exercise.repetitions}</span></li>
+                        ))}
+                    </ol>
+                )}
             </section>
         </div>
     );
