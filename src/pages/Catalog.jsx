@@ -35,7 +35,8 @@ export function Catalog() {
                 <div className="filters">
                     <div className="categories" aria-label="Filtrar por categoría" role="group">
                         {CATEGORIES.map(option => (
-                            <button key={option} type="button" aria-pressed={category === option} onClick={() => setCategory(option)}>
+                            <button key={option} type="button" data-category={option} aria-pressed={category === option}
+                                onClick={() => setCategory(option)}>
                                 {option}
                             </button>
                         ))}

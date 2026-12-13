@@ -62,17 +62,38 @@ nav a:hover, nav a.active { background: #e8eee4; }
 .search input { min-height: 40px; width: min(243px, 100%); padding: 6px 12px; border: 1px solid #cad5ca; border-radius: 9px; background: #fbfcf8; color: var(--ink); font-size: .9rem; }
 .filters { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .categories { display: flex; flex-wrap: wrap; gap: 7px; }
-.categories button { padding: 7px 13px; border: 1px solid #cfd9ce; border-radius: 999px; background: transparent; color: var(--green); font-size: .83rem; font-weight: 700; }
-.categories button:hover { background: #e7eee2; }
-.categories button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.categories button {
+    padding: 7px 13px;
+    border: 1px solid var(--category-border, #84958a);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--category-ink, var(--green));
+    font-size: .83rem;
+    font-weight: 700;
+}
+.categories button:hover { background: var(--category-background, #e7eee2); }
+.categories button:focus-visible { outline-color: var(--category-border, var(--green)); }
+.categories button[aria-pressed="true"] { background: var(--category-ink, var(--green)); color: #fff; }
 .result-count { font-size: .83rem; color: var(--muted); white-space: nowrap; }
 .cards { list-style: none; margin: 0; padding: 0; }
 .card { height: 100%; display: flex; flex-direction: column; min-height: 214px; padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: #fcfdf8; }
 .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: .83rem; font-weight: 700; color: var(--muted); margin-bottom: 14px; }
-.category { display: inline-flex; gap: 6px; align-items: center; padding: 5px 9px; border-radius: 7px; background: #e5ebe7; color: #2f513f; font-size: .78rem; font-weight: 750; }
-.category[data-category="Fuerza"] { background: #e8f2d4; color: #37501d; }
-.category[data-category="Cardio"] { background: #f8e8dd; color: #743b25; }
-.category[data-category="Movilidad"] { background: #e8e8f5; color: #4e4679; }
+.category { display: inline-flex; gap: 6px; align-items: center; padding: 5px 9px; border-radius: 7px; background: var(--category-background, #e5ebe7); color: var(--category-ink, #2f513f); font-size: .78rem; font-weight: 750; }
+[data-category="Fuerza"] {
+    --category-background: #e8f2d4;
+    --category-ink: #37501d;
+    --category-border: #638832;
+}
+[data-category="Cardio"] {
+    --category-background: #f8e8dd;
+    --category-ink: #743b25;
+    --category-border: #ab694d;
+}
+[data-category="Movilidad"] {
+    --category-background: #e8e8f5;
+    --category-ink: #4e4679;
+    --category-border: #7771a6;
+}
 .card h3 { font-size: 1.53rem; margin-bottom: 9px; }
 .card p { color: var(--muted); font-size: .92rem; line-height: 1.5; margin-bottom: 19px; }
 .card-link { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 11px; border-top: 1px solid var(--line); text-decoration: none; color: var(--green); font-size: .88rem; font-weight: 750; }
