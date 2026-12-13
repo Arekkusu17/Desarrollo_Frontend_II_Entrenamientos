@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, useLoaderData } from 'react-router';
+import { Link, useLoaderData, useOutletContext } from 'react-router';
+import { HomeOverview } from '../components/HomeOverview.jsx';
 
 const ALL_CATEGORY = 'Todos';
 const CATEGORIES = [ALL_CATEGORY, 'Fuerza', 'Cardio', 'Movilidad'];
@@ -7,6 +8,7 @@ const CATEGORY_MARK = { Fuerza: '▰', Cardio: '↗', Movilidad: '≈' };
 
 export function Catalog() {
     const workouts = useLoaderData();
+    const { plan } = useOutletContext();
     const [category, setCategory] = useState(ALL_CATEGORY);
     const [query, setQuery] = useState('');
     const search = query.trim().toLocaleLowerCase('es');
@@ -23,6 +25,8 @@ export function Catalog() {
                     <Link className="button button-lime" to="#catalog-heading">Explorar rutinas <span aria-hidden="true">↓</span></Link>
                 </div>
             </section>
+
+            <HomeOverview workouts={workouts} plan={plan} />
 
             <section className="catalog" aria-labelledby="catalog-heading">
                 <div className="catalog-heading">

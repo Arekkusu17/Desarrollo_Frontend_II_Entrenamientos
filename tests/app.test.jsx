@@ -182,3 +182,29 @@ test('conserva la ficha si el entrenamiento todavía no tiene ejercicios', async
     expect(await screen.findByRole('heading', { name: 'Fuerza total' })).toBeVisible();
     expect(screen.getByText('Aún no hay ejercicios para este entrenamiento.')).toBeVisible();
 });
+
+test('destaca la rutina más corta disponible y permite abrir su detalle', async () => {
+    const user = renderApp();
+
+    const summary = await screen.findByRole('region', { name: 'Rutina corta' });
+    expect(within(summary).getByText('15 min')).toBeVisible();
+    await user.click(within(summary).getByRole('link', {
+        name: 'Abrir rutina corta: Movilidad de espalda',
+    }));
+
+    expect(await screen.findByRole('heading', { name: 'Movilidad de espalda', level: 1 })).toBeVisible();
+});
+
+test('muestra el progreso guardado en el inicio y enlaza con el plan', async () => {
+    window.localStorage.setItem('fitness:plan', JSON.stringify([
+        { id: 'fuerza-total', title: 'Fuerza total', duration: 40, completed: true },
+        { id: 'tren-superior', title: 'Tren superior', duration: 35, completed: false },
+    ]));
+    const user = renderApp();
+
+    const summary = await screen.findByRole('region', { name: 'Mi plan' });
+    expect(within(summary).getByRole('status')).toHaveTextContent('1 de 2 completados');
+    expect(within(summary).getByRole('progressbar')).toHaveValue(1);
+    await user.click(within(summary).getByRole('link', { name: 'Abrir mi plan' }));
+    expect(await screen.findByRole('heading', { name: 'Mi plan', level: 1 })).toBeVisible();
+});

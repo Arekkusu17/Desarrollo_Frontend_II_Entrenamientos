@@ -1,8 +1,8 @@
 import { Link, useOutletContext } from 'react-router';
+import { PlanProgress } from '../components/PlanProgress.jsx';
 
 export function Plan() {
     const { plan, toggleWorkout, removeWorkout } = useOutletContext();
-    const completed = plan.filter(entry => entry.completed).length;
 
     return (
         <section className="standalone personal-plan">
@@ -15,8 +15,7 @@ export function Plan() {
                 </div>
             ) : (
                 <>
-                    <p role="status">{completed} de {plan.length} completados</p>
-                    <progress aria-label="Progreso del plan" value={completed} max={plan.length} />
+                    <PlanProgress plan={plan} />
                     <ul className="plan-list">
                         {plan.map(entry => (
                             <li key={entry.id}>
