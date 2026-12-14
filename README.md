@@ -1,6 +1,6 @@
 # Fitness Frontend
 
-Aplicación React para la evaluación sumativa de Desarrollo Frontend II (PFY2202), Semana 8, Forma B.
+Aplicación React para la evaluación sumativa de Desarrollo Frontend II (PFY2202), Semana 8.
 
 El inicio destaca la rutina más corta disponible y muestra el progreso del plan personal. El catálogo permite buscar y filtrar entrenamientos. El detalle muestra sus ejercicios, repeticiones y calorías estimadas. En **Mi plan** puedes guardar rutinas, marcarlas como completadas y quitarlas. El navegador guarda el plan en `localStorage` para conservarlo al recargar. El catálogo y el plan usan datos de demostración.
 
