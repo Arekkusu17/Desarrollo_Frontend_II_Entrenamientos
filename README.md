@@ -2,6 +2,8 @@
 
 Aplicación React para la evaluación sumativa de Desarrollo Frontend II (PFY2202), Semana 8.
 
+[Probar Fitness en GitHub Pages](https://arekkusu17.github.io/Desarrollo_Frontend_II_Entrenamientos/)
+
 El inicio destaca la rutina más corta disponible y muestra el progreso del plan personal. El catálogo permite buscar y filtrar entrenamientos. El detalle muestra sus ejercicios, repeticiones y calorías estimadas. En **Mi plan** puedes guardar rutinas, marcarlas como completadas y quitarlas. El navegador guarda el plan en `localStorage` para conservarlo al recargar. El catálogo y el plan usan datos de demostración.
 
 ## Requisitos y ejecución
@@ -113,7 +115,7 @@ Compilación de producción exitosa.
 
 Tailwind CSS gestiona la cuadrícula adaptable del catálogo. La identidad visual está en `src/styles.css`.
 
-La compilación usa rutas con hash y recursos relativos para funcionar en la subcarpeta de GitHub Pages. El workflow de `.github/workflows/pages.yml` verifica ESLint, las pruebas de Jest y la compilación antes de desplegar. Tras conectar el repositorio en GitHub, configura **Settings → Pages → Source → GitHub Actions** para habilitar la publicación.
+La compilación usa rutas con hash y recursos relativos para funcionar en la subcarpeta de GitHub Pages. El workflow de `.github/workflows/pages.yml` verifica ESLint, las pruebas de Jest y la compilación antes de desplegar. La publicación se ejecuta con GitHub Actions al subir cambios a `main`.
 
 Para verificar localmente la compilación dentro de una subcarpeta:
 
